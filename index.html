@@ -392,7 +392,7 @@
         <span class="font-display font-bold text-obsidian tracking-tight">VSN</span>
         <span>&copy; <span id="yearSpan">2026</span> Haute Footwear Archive</span>
       </div>
-      <p class="text-obsidian font-display text-[11px] tracking-[0.06em] font-medium">Developer :- Tanmay Dheple (The Next Gen)</p>
+      <p class="text-obsidian font-display text-[11px] tracking-[0.06em] font-medium">Developer :- Tanmay Prabhakar Dheple — Founder &amp; Owner (The Next Gen)</p>
     </div>
   </footer>
 
@@ -606,8 +606,9 @@
         return '\u20B9' + Number(amount).toLocaleString('en-IN');
       }
 
+      // Root-level images matching uploaded GitHub files
       function getLocalSneakerPath(editionId, angle = 'side') {
-        return `assets/sneakers/${editionId}-${angle}.jpg`;
+        return `${editionId}-${angle}.jpg`;
       }
 
       function renderSneakerSVG(edition, angle = 'side', sizeClass = 'w-full h-full') {
@@ -656,14 +657,14 @@
 
       function renderSneakerAsset(edition, angle = 'side', imgClass = 'w-full h-full object-contain') {
         const src = getLocalSneakerPath(edition.id, angle);
-        const fallbackSvg = renderSneakerSVG(edition, angle).replace(/"/g, '&quot;');
+        const fallback = encodeURIComponent(renderSneakerSVG(edition, angle));
         return `
           <img
             src="${src}"
             alt="${edition.name} — ${angle} view"
             loading="lazy"
             class="${imgClass} rounded-lg"
-            onerror="const p=this.parentElement; if(p && !p.dataset.fb){ p.dataset.fb='1'; p.innerHTML=decodeURIComponent('${encodeURIComponent(renderSneakerSVG(edition, angle))}'); }"
+            onerror="const p=this.parentElement; if(p && !p.dataset.fb){ p.dataset.fb='1'; p.innerHTML=decodeURIComponent('${fallback}'); }"
           />
         `;
       }
