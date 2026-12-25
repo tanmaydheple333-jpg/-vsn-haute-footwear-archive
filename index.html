@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSN — Haute Footwear Archive &amp; Studio Editions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FBF9F6',
+            plinth: '#F3EFEA',
+            stoneBorder: '#E5DFD7',
+            obsidian: '#11100F',
+            taupe: '#6E675F',
+            vsnRed: '#C81E1E',
+            studio: '#F3EFEA',
+            hairline: '#E5DFD7',
+            ink: '#11100F',
+            muted: '#6E675F',
+          },
+          transitionTimingFunction: {
+            luxury: 'cubic-bezier(0.19, 1, 0.22, 1)',
+            studio: 'cubic-bezier(0.19, 1, 0.22, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+      --alabaster: #FBF9F6;
+      --plinth: #F3EFEA;
+      --stone-border: #E5DFD7;
+      --obsidian: #11100F;
+      --taupe: #6E675F;
+      --vsn-red: #C81E1E;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--alabaster);
+      color: var(--obsidian);
+    }
+
+    body {
+      background-color: var(--alabaster);
+      color: var(--obsidian);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-stage-bg {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.85) 0%, rgba(243, 239, 234, 0.45) 54%, rgba(235, 229, 220, 0.65) 100%),
+        #F3EFEA;
+    }
+
+    .floor-shadow {
+      background:
+        radial-gradient(ellipse at center, rgba(17, 16, 15, 0.20) 0%, rgba(17, 16, 15, 0.08) 42%, rgba(17, 16, 15, 0) 74%);
+      filter: blur(2px);
+    }
+
+    header.scrolled {
+      background-color: rgba(251, 249, 246, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom-color: #DCD4C9;
+      box-shadow: 0 8px 30px rgba(17, 16, 15, 0.03);
+    }
+
+    .view-panel {
+      transition: opacity 620ms var(--ease-luxury), transform 620ms var(--ease-luxury);
+    }
+
+    .view-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .peek-card {
+      transition: transform 700ms var(--ease-luxury), opacity 540ms var(--ease-luxury), border-color 420ms var(--ease-luxury), background-color 420ms var(--ease-luxury);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #heroStageContainer {
+      transform-origin: center center;
+      transition: opacity 520ms var(--ease-luxury), transform 680ms var(--ease-luxury);
+    }
+    .zoom-active #heroStageContainer {
+      cursor: zoom-out;
+    }
+
+    .size-btn-active {
+      border-color: #11100F;
+      background-color: #11100F;
+      color: #FBF9F6;
+      box-shadow: 0 0 0 2px #FBF9F6, 0 0 0 3px #11100F;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CEC3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5AA9C;
+    }
+
+    .drawer-backdrop {
+      transition: opacity 420ms var(--ease-luxury);
+    }
+    .drawer-panel {
+      transition: transform 560ms var(--ease-luxury);
+    }
+
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-alabaster text-obsidian font-sans selection:bg-obsidian selection:text-alabaster">
+
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="vsn-suede-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.065 0" in="noise" result="softNoise" />
+        <feComposite in="softNoise" in2="SourceGraphic" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header id="siteHeader" class="sticky top-0 z-40 bg-alabaster/80 backdrop-blur-sm border-b border-stoneBorder/70 transition-all duration-500 ease-luxury">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <button
+        type="button"
+        id="brandLogoBtn"
+        class="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.07em] flex items-baseline gap-0.5 focus:outline-none group"
+        aria-label="VSN Home"
+      >
+        <span class="text-vsnRed transition-transform duration-500 ease-luxury group-hover:-translate-y-[1px]">V</span>
+        <span class="text-obsidian">S</span>
+        <span class="text-obsidian">N</span>
+        <span class="ml-2 hidden md:inline-block font-display text-[9px] font-medium uppercase tracking-[0.26em] text-taupe">Archive</span>
+      </button>
+
+      <nav class="flex items-center gap-4 sm:gap-7 text-[11px] sm:text-xs font-display uppercase tracking-[0.14em] text-taupe" aria-label="Primary Navigation">
+        <button type="button" data-nav="featured" class="nav-link relative hover:text-obsidian transition-colors py-1">
+          <span>Featured</span>
+          <span id="navDotFeatured" class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-vsnRed"></span>
+        </button>
+        <button type="button" data-nav="editions" class="nav-link hover:text-obsidian transition-colors py-1 hidden sm:inline-block">Editions</button>
+        <button type="button" data-nav="collection" class="nav-link relative hover:text-obsidian transition-colors py-1">
+          <span>Collection</span>
+          <span id="navDotCollection" class="hidden absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-vsnRed"></span>
+        </button>
+        <button type="button" data-nav="about" class="nav-link hover:text-obsidian transition-colors py-1">About</button>
+        <button
+          type="button"
+          id="openCartBtn"
+          class="inline-flex items-center gap-2 text-obsidian border border-stoneBorder hover:border-obsidian bg-alabaster px-3.5 py-1.5 rounded-full transition-colors"
+          aria-label="Open Cart"
+        >
+          <span>Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian text-alabaster text-[10px] font-semibold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 pb-32">
+    <section id="viewStage" class="view-panel max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10">
+      <div class="mb-10 sm:mb-12">
+        <div class="flex items-center justify-between mb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-vsnRed"></span>
+            <span id="carouselArchiveTag" class="font-display text-[11px] uppercase tracking-[0.22em] text-obsidian font-medium">Archive No. 01 / 07</span>
+            <span class="text-stoneBorder">/</span>
+            <span id="carouselCounter" class="text-[11px] font-display tracking-[0.14em] text-taupe">01 / 07</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="prevEditionBtn" class="w-9 h-9 rounded-full border border-stoneBorder bg-alabaster hover:border-obsidian flex items-center justify-center text-obsidian transition-colors" aria-label="Previous Edition">&#8592;</button>
+            <button type="button" id="nextEditionBtn" class="w-9 h-9 rounded-full border border-stoneBorder bg-alabaster hover:border-obsidian flex items-center justify-center text-obsidian transition-colors" aria-label="Next Edition">&#8594;</button>
+          </div>
+        </div>
+
+        <div id="peekCarousel" class="relative overflow-hidden rounded-2xl border border-stoneBorder studio-stage-bg py-6 sm:py-8 px-2 cursor-grab active:cursor-grabbing" tabindex="0" role="region" aria-label="Sneaker Editions Peek Carousel">
+          <div id="peekTrack" class="flex items-center justify-center gap-3 sm:gap-5 transition-transform duration-700 ease-luxury"></div>
+        </div>
+      </div>
+
+      <div id="detailSection" class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+        <div class="lg:col-span-3 space-y-6 lg:sticky lg:top-24">
+          <div class="space-y-2.5 border-b border-stoneBorder pb-5">
+            <div class="flex items-center gap-2">
+              <span id="editionArchiveNo" class="font-display text-[10px] uppercase tracking-[0.22em] text-taupe">Archive No. 01 / 07</span>
+              <span class="text-stoneBorder">&middot;</span>
+              <span id="editionColorwayTag" class="font-display text-[10px] uppercase tracking-[0.16em] text-obsidian">Silver / Crimson</span>
+            </div>
+            <h1 id="editionTitle" class="font-serif text-4xl sm:text-[46px] font-normal leading-[1.04] tracking-[-0.02em] text-obsidian">Speedtail Edition</h1>
+          </div>
+
+          <p id="editionDesc" class="text-[13px] leading-[1.7] text-taupe font-light">
+            Aerodynamic studio profile in brushed silver leather, fine crimson linework, and a calibrated carbon-grey sole.
+          </p>
+
+          <div class="space-y-1.5 text-[11px] font-display tracking-[0.06em] text-taupe bg-plinth/70 border border-stoneBorder rounded-xl p-3.5">
+            <div class="flex justify-between gap-2">
+              <span class="uppercase tracking-[0.14em]">Upper</span>
+              <span id="editionMaterialUpper" class="text-obsidian text-right">Italian Calfskin Suede</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="uppercase tracking-[0.14em]">Laces</span>
+              <span class="text-obsidian text-right">Waxed Cotton Weave</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="uppercase tracking-[0.14em]">Outsole</span>
+              <span id="editionMaterialSole" class="text-obsidian text-right">Vulcanized Gum Profile</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between gap-3">
+              <label for="editionSelect" class="font-display text-[10px] uppercase tracking-[0.2em] text-taupe">Edition Selector</label>
+              <div id="swatchStrip" class="flex items-center gap-1.5" aria-label="Colorway Swatches"></div>
+            </div>
+            <div class="relative">
+              <select id="editionSelect" class="w-full appearance-none bg-alabaster border border-stoneBorder hover:border-obsidian focus:border-obsidian focus:outline-none rounded-xl px-4 py-3 text-sm font-medium text-obsidian pr-10 transition-colors cursor-pointer"></select>
+              <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-taupe">&#9662;</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-stoneBorder space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-taupe">Archive Angles</span>
+              <button type="button" id="galleryModeBtn" class="font-display text-[10px] uppercase tracking-[0.14em] font-medium px-3 py-1 rounded-full border border-obsidian bg-obsidian text-alabaster hover:bg-neutral-800 transition-colors">
+                Gallery Mode: ON
+              </button>
+            </div>
+            <div id="anglePills" class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-angle="side" class="angle-pill text-xs py-2 px-2.5 rounded-lg border border-obsidian bg-plinth text-obsidian font-medium transition-colors">Side Profile</button>
+              <button type="button" data-angle="top" class="angle-pill text-xs py-2 px-2.5 rounded-lg border border-stoneBorder bg-alabaster text-taupe hover:text-obsidian transition-colors">Top-Down</button>
+              <button type="button" data-angle="back" class="angle-pill text-xs py-2 px-2.5 rounded-lg border border-stoneBorder bg-alabaster text-taupe hover:text-obsidian transition-colors">Heel VSN</button>
+              <button type="button" data-angle="outsole" class="angle-pill text-xs py-2 px-2.5 rounded-lg border border-stoneBorder bg-alabaster text-taupe hover:text-obsidian transition-colors">Outsole</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div id="multiAngleGrid" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4 items-center">
+            <button type="button" data-focus-angle="top" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Top-Down View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+                <span>01 / Top-Down</span>
+                <span class="group-hover:text-obsidian transition-colors">Inspect</span>
+              </div>
+              <div id="angleTopContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+            </button>
+
+            <button type="button" data-focus-angle="back" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Heel VSN Counter View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+                <span>02 / Heel VSN</span>
+                <span class="group-hover:text-obsidian transition-colors">Inspect</span>
+              </div>
+              <div id="angleBackContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+            </button>
+
+            <div id="stage-swipe-area" class="sm:col-span-12 relative rounded-2xl border border-stoneBorder studio-stage-bg px-4 sm:px-8 py-8 sm:py-11 overflow-hidden cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-y;">
+              <div class="flex items-center justify-between gap-2 font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-3 relative z-10">
+                <div class="flex items-center gap-2">
+                  <span id="heroAngleLabel">Hero Side Profile</span>
+                  <span class="text-stoneBorder">/</span>
+                  <span id="editionSku" class="text-obsidian font-medium">VSN-SPD-01</span>
+                </div>
+                <button type="button" id="detailZoomBtn" class="px-3 py-1 rounded-full border border-stoneBorder bg-alabaster/90 hover:border-obsidian text-obsidian text-[10px] uppercase tracking-[0.14em] transition-colors">
+                  360&deg; / Detail Zoom
+                </button>
+              </div>
+              <div id="heroStageContainer" class="relative w-full min-h-[250px] sm:min-h-[340px] flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div class="floor-shadow w-3/4 h-6 mx-auto -mt-3 rounded-full pointer-events-none"></div>
+              <p class="mt-3 text-center font-display text-[9px] uppercase tracking-[0.22em] text-taupe/80">
+                Swipe or drag horizontally to cycle archive editions
+              </p>
+            </div>
+
+            <button type="button" data-focus-angle="outsole" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Outsole View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+                <span>03 / Outsole</span>
+                <span class="group-hover:text-obsidian transition-colors">Inspect</span>
+              </div>
+              <div id="angleOutsoleContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+            </button>
+
+            <button type="button" data-focus-angle="side" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Side Profile View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+                <span>04 / Side Profile</span>
+                <span class="group-hover:text-obsidian transition-colors">Inspect</span>
+              </div>
+              <div id="angleSideContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-6 lg:sticky lg:top-24 border border-stoneBorder rounded-2xl p-6 bg-alabaster">
+          <div class="flex items-baseline justify-between border-b border-stoneBorder pb-4">
+            <span class="font-display text-[10px] uppercase tracking-[0.2em] text-taupe">Archive Price</span>
+            <span id="editionPrice" class="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.01em] text-obsidian">&#8377;15,999</span>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-[10px] uppercase tracking-[0.2em] text-taupe">Select Size</span>
+              <span class="font-display text-[10px] uppercase tracking-[0.14em] text-obsidian">UK Fit</span>
+            </div>
+            <div id="sizeGrid" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div>
+            <span class="block font-display text-[10px] uppercase tracking-[0.2em] text-taupe mb-2.5">Quantity</span>
+            <div class="inline-flex items-center border border-stoneBorder bg-plinth/50 rounded-xl overflow-hidden">
+              <button type="button" id="qtyMinusBtn" class="w-11 h-10 flex items-center justify-center text-obsidian hover:bg-plinth transition-colors text-base" aria-label="Decrease quantity">&minus;</button>
+              <span id="qtyValue" class="w-12 text-center font-display text-sm font-medium text-obsidian">1</span>
+              <button type="button" id="qtyPlusBtn" class="w-11 h-10 flex items-center justify-center text-obsidian hover:bg-plinth transition-colors text-base" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <button type="button" id="addToCartBtn" class="w-full py-3.5 px-5 rounded-xl bg-obsidian text-alabaster font-display text-xs uppercase tracking-[0.18em] font-medium hover:bg-neutral-800 active:scale-[0.99] transition-all">
+            Add to Cart
+          </button>
+
+          <div class="text-[11px] text-taupe leading-relaxed pt-2 border-t border-stoneBorder space-y-1">
+            <p>Complimentary insured studio dispatch across India.</p>
+            <p>Numbered archival box &amp; spare waxed laces included.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewCollection" class="view-panel view-hidden max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stoneBorder mb-8">
+        <div>
+          <p class="font-display text-[10px] uppercase tracking-[0.24em] text-taupe mb-2 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-vsnRed"></span>
+            <span>Complete Archive &middot; 07 Editions</span>
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-obsidian">Sneakers Collection</h2>
+        </div>
+        <p class="text-sm text-taupe font-light max-w-md leading-relaxed">
+          Seven studio editions crafted with Italian calfskin suede, signature sculpted sidewall waves, and vulcanized traction soles.
+        </p>
+      </div>
+
+      <div id="collectionGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+    <div class="inline-flex items-center gap-1 p-1.5 rounded-full bg-alabaster/95 backdrop-blur-md border border-stoneBorder shadow-[0_10px_36px_rgba(17,16,15,0.08)]">
+      <button type="button" id="pillGalleryBtn" class="px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium bg-obsidian text-alabaster transition-all">Gallery</button>
+      <button type="button" id="pillCollectionBtn" class="px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium text-taupe hover:text-obsidian transition-all">Collection</button>
+      <button type="button" id="pillNewsletterBtn" class="px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium text-taupe hover:text-obsidian transition-all">Newsletter</button>
+    </div>
+  </div>
+
+  <footer class="border-t border-stoneBorder bg-plinth/60 py-9 px-4 sm:px-8">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-taupe">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold text-obsidian tracking-tight">VSN</span>
+        <span>&copy; <span id="yearSpan">2026</span> Haute Footwear Archive</span>
+      </div>
+      <p class="text-obsidian font-display text-[11px] tracking-[0.06em] font-medium">Developer :- Tanmay Dheple (The Next Gen)</p>
+    </div>
+  </footer>
+
+  <div id="cartDrawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/30 backdrop-blur-[2px] opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-alabaster border-l border-stoneBorder translate-x-full flex flex-col" aria-label="Shopping Cart">
+    <div class="px-6 py-5 border-b border-stoneBorder flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl font-medium tracking-tight text-obsidian">Studio Bag</h2>
+        <p id="cartDrawerSubtitle" class="font-display text-[10px] uppercase tracking-[0.16em] text-taupe">0 items selected</p>
+      </div>
+      <button type="button" id="closeCartBtn" class="w-9 h-9 rounded-full border border-stoneBorder hover:border-obsidian flex items-center justify-center text-sm transition-colors" aria-label="Close Cart">&#10005;</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+    <div id="cartCheckoutDetails" class="px-6 py-4 border-t border-stoneBorder bg-plinth/50 space-y-3 hidden">
+      <p class="font-display text-[10px] uppercase tracking-[0.18em] text-obsidian font-medium">Dispatch Details</p>
+      <input type="text" id="shippingAddressInput" placeholder="Shipping address (Street, City, PIN)" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stoneBorder focus:border-obsidian focus:outline-none text-xs text-obsidian" />
+      <input type="text" id="deliveryNoteInput" placeholder="Optional delivery note (e.g., gate code)" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-stoneBorder focus:border-obsidian focus:outline-none text-xs text-obsidian" />
+    </div>
+
+    <div class="px-6 py-5 border-t border-stoneBorder bg-plinth/80 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-[10px] uppercase tracking-[0.18em] text-taupe">Subtotal</span>
+        <span id="cartSubtotal" class="font-serif text-2xl font-medium text-obsidian">&#8377;0</span>
+      </div>
+      <button type="button" id="checkoutBtn" class="w-full py-3.5 rounded-xl bg-obsidian text-alabaster font-display text-xs uppercase tracking-[0.18em] font-medium hover:bg-neutral-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <div id="newsletterBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/30 backdrop-blur-[2px] opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <div id="newsletterModal" class="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-md mx-auto bg-alabaster border border-stoneBorder rounded-2xl p-7 opacity-0 pointer-events-none transition-all duration-500 ease-luxury" role="dialog" aria-modal="true" aria-label="Newsletter Signup">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <p class="font-display text-[10px] uppercase tracking-[0.22em] text-taupe mb-1">Private Dispatch</p>
+        <h2 class="font-serif text-3xl font-normal tracking-tight text-obsidian">VSN Newsletter</h2>
+      </div>
+      <button type="button" id="closeNewsletterBtn" class="w-8 h-8 rounded-full border border-stoneBorder hover:border-obsidian flex items-center justify-center text-xs" aria-label="Close Newsletter">&#10005;</button>
+    </div>
+    <p class="text-sm text-taupe font-light mb-5 leading-relaxed">
+      Early access to numbered runs, studio restocks, and archival colourway previews.
+    </p>
+    <form id="newsletterForm" class="space-y-3">
+      <input type="email" id="newsletterEmail" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-white/70 border border-stoneBorder focus:border-obsidian focus:outline-none text-sm" />
+      <button type="submit" class="w-full py-3 rounded-xl bg-obsidian text-alabaster font-display text-xs uppercase tracking-[0.18em] font-medium hover:bg-neutral-800 transition-colors">Join Dispatch</button>
+    </form>
+    <p id="newsletterStatus" class="text-xs text-obsidian font-medium mt-3 hidden"></p>
+  </div>
+
+  <div id="aboutBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-obsidian/30 backdrop-blur-[2px] opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <div id="aboutModal" class="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto bg-alabaster border border-stoneBorder rounded-2xl p-7 opacity-0 pointer-events-none transition-all duration-500 ease-luxury" role="dialog" aria-modal="true" aria-label="About VSN">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <p class="font-display text-[10px] uppercase tracking-[0.22em] text-taupe mb-1">Craftsmanship</p>
+        <h2 class="font-serif text-3xl font-normal tracking-tight text-obsidian">About VSN Studio</h2>
+      </div>
+      <button type="button" id="closeAboutBtn" class="w-8 h-8 rounded-full border border-stoneBorder hover:border-obsidian flex items-center justify-center text-xs" aria-label="Close About">&#10005;</button>
+    </div>
+    <div class="space-y-3 text-sm text-taupe font-light leading-relaxed">
+      <p>
+        VSN treats footwear as quiet industrial sculpture. Each silhouette balances Italian calfskin suede, full-grain hides, waxed cotton laces, and a signature sculpted wave counter.
+      </p>
+      <p>
+        Every edition is produced in limited studio allocations and inspected across profile, crown, heel, and traction tolerances before dispatch.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-exit fixed bottom-20 right-4 sm:right-8 z-[60] bg-obsidian text-alabaster font-display text-[11px] uppercase tracking-[0.12em] font-medium px-4 py-3 rounded-xl border border-neutral-800 pointer-events-none transition-all duration-300" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      const siteHeader = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+      }, { passive: true });
+
+      const EDITIONS = [
+        {
+          id: 'speedtail',
+          archiveNo: '01 / 07',
+          sku: 'VSN-SPD-01',
+          name: 'Speedtail Edition',
+          price: 15999,
+          colorway: 'Silver / Crimson / Carbon',
+          materialUpper: 'Brushed Silver Calfskin',
+          materialSole: 'Carbon Vulcanized Gum',
+          featured: true,
+          description: 'Aerodynamic studio profile in brushed silver leather, fine crimson linework, and a calibrated carbon-grey sole.',
+          palette: { upper: '#E4E6E9', upperShade: '#C8CCD2', accent: '#B91C1C', wave: '#4B515E', lace: '#FFFFFF', sole: '#BFC3C9', soleEdge: '#959CA7', trim: '#C81E1E' },
+        },
+        {
+          id: 'sakura',
+          archiveNo: '02 / 07',
+          sku: 'VSN-SKR-02',
+          name: 'Sakura Edition',
+          price: 13999,
+          colorway: 'Blush / Burgundy / Chalk',
+          materialUpper: 'Petal Nubuck Suede',
+          materialSole: 'Warm Stone Rubber',
+          featured: true,
+          description: 'Soft petal-toned nubuck contrasted with deep burgundy stitching, chalk leather mudguards, and a warm stone sole.',
+          palette: { upper: '#F5E8E8', upperShade: '#DEC9C9', accent: '#7A1633', wave: '#5C1B2B', lace: '#FFF9F9', sole: '#DDD1CA', soleEdge: '#B9AAA1', trim: '#BE123C' },
+        },
+        {
+          id: 'concrete',
+          archiveNo: '03 / 07',
+          sku: 'VSN-CNC-03',
+          name: 'Concrete Edition',
+          price: 12999,
+          colorway: 'Stone / Ash / Graphite',
+          materialUpper: 'Raw Stone Suede',
+          materialSole: 'Matte Graphite Profile',
+          featured: true,
+          description: 'Architectural monochrome layered in raw stone suede, ash panels, and a matte graphite traction base.',
+          palette: { upper: '#DDD9D2', upperShade: '#C2BDB5', accent: '#4F4C48', wave: '#6E6963', lace: '#F8F6F2', sole: '#A7A29B', soleEdge: '#78736D', trim: '#262422' },
+        },
+        {
+          id: 'midnight',
+          archiveNo: '04 / 07',
+          sku: 'VSN-MDN-04',
+          name: 'Midnight Edition',
+          price: 14799,
+          colorway: 'Cobalt / Charcoal / Slate',
+          materialUpper: 'Charcoal Italian Nubuck',
+          materialSole: 'Obsidian Slate Tread',
+          featured: true,
+          description: 'High-contrast night study combining cobalt electric highlights with matte charcoal nubuck and a low-profile slate tread.',
+          palette: { upper: '#2A2D34', upperShade: '#191B20', accent: '#1D4ED8', wave: '#121418', lace: '#E5E7EB', sole: '#1D1F25', soleEdge: '#0B0C0F', trim: '#3B82F6' },
+        },
+        {
+          id: 'ocean',
+          archiveNo: '05 / 07',
+          sku: 'VSN-OCN-05',
+          name: 'Ocean Edition',
+          price: 13499,
+          colorway: 'Cyan / Deep Navy / Sand',
+          materialUpper: 'Coastal Weave & Leather',
+          materialSole: 'Sandstone Midsole',
+          featured: true,
+          description: 'Crisp coastal proportions pairing cyan-tinted panels with deep navy accents, breathable weave mesh, and a clean sand midsole.',
+          palette: { upper: '#EDF4F7', upperShade: '#CFE0E8', accent: '#0E7490', wave: '#0F2942', lace: '#FFFFFF', sole: '#D6D1C8', soleEdge: '#B0A99F', trim: '#0284C7' },
+        },
+        {
+          id: 'forest',
+          archiveNo: '06 / 07',
+          sku: 'VSN-FRT-06',
+          name: 'Forest Edition',
+          price: 13999,
+          colorway: 'Teal / Cream / Gum',
+          materialUpper: 'Forest Teal Suede',
+          materialSole: 'Vulcanized Gum Profile',
+          featured: true,
+          description: 'Sculpted studio runner finished in forest teal suede, warm cream leather overlays, flowing sidewall relief, and a grounded gum outsole.',
+          palette: { upper: '#F4F1EA', upperShade: '#DFD9CC', accent: '#1B6B5A', wave: '#12463B', lace: '#FFFFFF', sole: '#C9B299', soleEdge: '#9F866B', trim: '#9A3412' },
+        },
+        {
+          id: 'terra',
+          archiveNo: '07 / 07',
+          sku: 'VSN-TRA-07',
+          name: 'Terra Edition',
+          price: 14499,
+          colorway: 'Terracotta / Espresso / Cream',
+          materialUpper: 'Espresso Full-Grain',
+          materialSole: 'Warm Cream Wrap',
+          featured: true,
+          description: 'Earthy pigment study uniting roasted espresso leather, terracotta waves, and a warm cream studio wrap.',
+          palette: { upper: '#EFE9E3', upperShade: '#D8CEC4', accent: '#9A3412', wave: '#451A03', lace: '#FAF5F0', sole: '#C7B6A5', soleEdge: '#9D8873', trim: '#C2410C' },
+        },
+      ];
+
+      const SIZES = ['UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'];
+      const STORAGE_CART_KEY = 'vsn_cart_v1';
+
+      const state = {
+        activeIndex: 0,
+        activeAngle: 'side',
+        galleryMode: true,
+        zoomEnabled: false,
+        activeView: 'stage',
+        selectedSize: 'UK 8',
+        quantity: 1,
+        cart: loadCart(),
+        checkoutStep: 'bag',
+        lastOrderId: '',
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CART_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
+        } catch (err) {}
+      }
+
+      function formatINR(amount) {
+        return '\u20B9' + Number(amount).toLocaleString('en-IN');
+      }
+
+      function getLocalSneakerPath(editionId, angle = 'side') {
+        return `assets/sneakers/${editionId}-${angle}.jpg`;
+      }
+
+      function renderSneakerSVG(edition, angle = 'side', sizeClass = 'w-full h-full') {
+        const p = edition.palette;
+        const gid = `vsn-${edition.id}-${angle}`;
+
+        if (angle === 'top') {
+          return `
+            <svg viewBox="0 0 360 150" class="${sizeClass} max-h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 75C44 43 96 31 180 31C264 31 316 44 316 75C316 106 264 119 180 119C96 119 44 107 44 75Z" fill="${p.sole}" stroke="${p.soleEdge}" stroke-width="2"/>
+              <path d="M58 75C58 50 105 40 180 40C255 40 302 50 302 75C302 100 255 110 180 110C105 110 58 100 58 75Z" fill="${p.upper}"/>
+              <ellipse cx="294" cy="75" rx="11" ry="20" fill="${p.wave}"/>
+            </svg>
+          `;
+        }
+        if (angle === 'back') {
+          return `
+            <svg viewBox="0 0 320 170" class="${sizeClass} max-h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84 36C116 24 204 24 236 36L242 109L78 109L84 36Z" fill="${p.upper}" stroke="${p.wave}" stroke-width="2"/>
+              <rect x="116" y="64" width="88" height="32" rx="8" fill="#FBF9F6"/>
+              <text x="160" y="86" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#11100F">VSN</text>
+            </svg>
+          `;
+        }
+        if (angle === 'outsole') {
+          return `
+            <svg viewBox="0 0 360 150" class="${sizeClass} max-h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 75C44 43 96 31 180 31C264 31 316 44 316 75C316 106 264 119 180 119C96 119 44 107 44 75Z" fill="${p.sole}" stroke="${p.soleEdge}" stroke-width="2.5"/>
+              <text x="180" y="79" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="#11100F">VSN</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 520 240" class="${sizeClass} max-h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gid}-upper" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.upper}"/>
+                <stop offset="100%" stop-color="${p.upperShade}"/>
+              </linearGradient>
+            </defs>
+            <path d="M88 158L108 62L172 86L255 44L345 112L472 169H88Z" fill="url(#${gid}-upper)" stroke="${p.wave}" stroke-width="2"/>
+            <path d="M168 134C220 104 310 138 418 144C326 166 222 152 168 134Z" fill="${p.wave}"/>
+          </svg>
+        `;
+      }
+
+      function renderSneakerAsset(edition, angle = 'side', imgClass = 'w-full h-full object-contain') {
+        const src = getLocalSneakerPath(edition.id, angle);
+        const fallbackSvg = renderSneakerSVG(edition, angle).replace(/"/g, '&quot;');
+        return `
+          <img
+            src="${src}"
+            alt="${edition.name} — ${angle} view"
+            loading="lazy"
+            class="${imgClass} rounded-lg"
+            onerror="const p=this.parentElement; if(p && !p.dataset.fb){ p.dataset.fb='1'; p.innerHTML=decodeURIComponent('${encodeURIComponent(renderSneakerSVG(edition, angle))}'); }"
+          />
+        `;
+      }
+
+      const viewStage = document.getElementById('viewStage');
+      const viewCollection = document.getElementById('viewCollection');
+      const pillGalleryBtn = document.getElementById('pillGalleryBtn');
+      const pillCollectionBtn = document.getElementById('pillCollectionBtn');
+      const pillNewsletterBtn = document.getElementById('pillNewsletterBtn');
+      const navDotFeatured = document.getElementById('navDotFeatured');
+      const navDotCollection = document.getElementById('navDotCollection');
+
+      const peekTrack = document.getElementById('peekTrack');
+      const peekCarousel = document.getElementById('peekCarousel');
+      const carouselCounter = document.getElementById('carouselCounter');
+      const carouselArchiveTag = document.getElementById('carouselArchiveTag');
+      const editionSelect = document.getElementById('editionSelect');
+      const swatchStrip = document.getElementById('swatchStrip');
+      const editionTitle = document.getElementById('editionTitle');
+      const editionArchiveNo = document.getElementById('editionArchiveNo');
+      const editionColorwayTag = document.getElementById('editionColorwayTag');
+      const editionDesc = document.getElementById('editionDesc');
+      const editionMaterialUpper = document.getElementById('editionMaterialUpper');
+      const editionMaterialSole = document.getElementById('editionMaterialSole');
+      const editionPrice = document.getElementById('editionPrice');
+      const editionSku = document.getElementById('editionSku');
+
+      const stageSwipeArea = document.getElementById('stage-swipe-area');
+      const heroStageContainer = document.getElementById('heroStageContainer');
+      const heroAngleLabel = document.getElementById('heroAngleLabel');
+      const detailZoomBtn = document.getElementById('detailZoomBtn');
+      const angleTopContainer = document.getElementById('angleTopContainer');
+      const angleBackContainer = document.getElementById('angleBackContainer');
+      const angleOutsoleContainer = document.getElementById('angleOutsoleContainer');
+      const angleSideContainer = document.getElementById('angleSideContainer');
+      const galleryModeBtn = document.getElementById('galleryModeBtn');
+      const multiAngleGrid = document.getElementById('multiAngleGrid');
+
+      const sizeGrid = document.getElementById('sizeGrid');
+      const qtyValue = document.getElementById('qtyValue');
+      const addToCartBtn = document.getElementById('addToCartBtn');
+      const collectionGrid = document.getElementById('collectionGrid');
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.remove('toast-exit');
+        toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('toast-enter');
+          toast.classList.add('toast-exit');
+        }, 2600);
+      }
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        if (viewName === 'collection') {
+          viewStage.classList.add('view-hidden');
+          viewCollection.classList.remove('view-hidden');
+          pillCollectionBtn.className = 'px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium bg-obsidian text-alabaster transition-all';
+          pillGalleryBtn.className = 'px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium text-taupe hover:text-obsidian transition-all';
+          navDotFeatured.classList.add('hidden');
+          navDotCollection.classList.remove('hidden');
+        } else {
+          viewCollection.classList.add('view-hidden');
+          viewStage.classList.remove('view-hidden');
+          pillGalleryBtn.className = 'px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium bg-obsidian text-alabaster transition-all';
+          pillCollectionBtn.className = 'px-5 py-2 rounded-full font-display text-[11px] uppercase tracking-[0.14em] font-medium text-taupe hover:text-obsidian transition-all';
+          navDotCollection.classList.add('hidden');
+          navDotFeatured.classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function initEditionSelect() {
+        editionSelect.innerHTML = EDITIONS.map(
+          (ed, idx) => `<option value="${idx}">${ed.name} — ${formatINR(ed.price)}</option>`
+        ).join('');
+      }
+
+      function renderSwatchStrip() {
+        swatchStrip.innerHTML = EDITIONS.map((ed, idx) => {
+          const active = idx === state.activeIndex;
+          return `
+            <button type="button" data-swatch-index="${idx}" title="${ed.name}" aria-label="${ed.name}" class="w-4 h-4 rounded-full border transition-all ${active ? 'border-obsidian scale-110 ring-1 ring-obsidian ring-offset-1 ring-offset-alabaster' : 'border-stoneBorder hover:scale-105'}" style="background: linear-gradient(135deg, ${ed.palette.accent} 50%, ${ed.palette.upper} 50%);"></button>
+          `;
+        }).join('');
+        swatchStrip.querySelectorAll('[data-swatch-index]').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveEdition(Number(btn.getAttribute('data-swatch-index'))));
+        });
+      }
+
+      function initSizeGrid() {
+        sizeGrid.innerHTML = SIZES.map((sz) => {
+          const active = sz === state.selectedSize;
+          return `<button type="button" data-size="${sz}" class="size-btn py-2.5 rounded-xl font-display text-xs font-medium border transition-all ${active ? 'size-btn-active' : 'border-stoneBorder bg-alabaster text-obsidian hover:border-obsidian'}">${sz}</button>`;
+        }).join('');
+      }
+
+      function renderPeekCarousel() {
+        const featured = EDITIONS.filter((e) => e.featured);
+        const total = featured.length;
+        const activeEdition = EDITIONS[state.activeIndex];
+        const featuredIdx = Math.max(0, featured.findIndex((e) => e.id === activeEdition.id));
+
+        carouselCounter.textContent = `0${featuredIdx + 1} / 0${total}`;
+        carouselArchiveTag.textContent = `Archive No. ${activeEdition.archiveNo}`;
+
+        const prevIdx = (featuredIdx - 1 + total) % total;
+        const nextIdx = (featuredIdx + 1) % total;
+        const slots = [
+          { ed: featured[prevIdx], role: 'peek' },
+          { ed: featured[featuredIdx], role: 'focus' },
+          { ed: featured[nextIdx], role: 'peek' },
+        ];
+
+        peekTrack.innerHTML = slots
+          .map(({ ed, role }) => {
+            const globalIndex = EDITIONS.findIndex((item) => item.id === ed.id);
+            const isFocus = role === 'focus';
+            return `
+              <button type="button" data-carousel-index="${globalIndex}" class="peek-card shrink-0 rounded-2xl border ${isFocus ? 'w-[76%] sm:w-[54%] md:w-[46%] border-obsidian/80 bg-alabaster opacity-100 scale-100 shadow-[0_14px_40px_rgba(17,16,15,0.06)]' : 'w-[34%] sm:w-[26%] md:w-[24%] border-stoneBorder bg-plinth/70 opacity-60 hover:opacity-95 scale-[0.94]'} p-3.5 sm:p-5 flex flex-col items-center justify-between text-left">
+                <div class="w-full flex items-center justify-between font-display text-[10px] uppercase tracking-[0.14em] text-taupe mb-1">
+                  <span class="truncate">${ed.name}</span>
+                  <span class="hidden sm:inline text-obsidian">${formatINR(ed.price)}</span>
+                </div>
+                <div class="w-full h-24 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl">
+                  ${renderSneakerAsset(ed, 'side')}
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        peekTrack.querySelectorAll('[data-carousel-index]').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveEdition(Number(btn.getAttribute('data-carousel-index'))));
+        });
+      }
+
+      function renderStageDetails() {
+        const ed = EDITIONS[state.activeIndex];
+        editionTitle.textContent = ed.name;
+        editionArchiveNo.textContent = `Archive No. ${ed.archiveNo}`;
+        editionColorwayTag.textContent = ed.colorway;
+        editionDesc.textContent = ed.description;
+        editionMaterialUpper.textContent = ed.materialUpper;
+        editionMaterialSole.textContent = ed.materialSole;
+        editionPrice.textContent = formatINR(ed.price);
+        editionSku.textContent = ed.sku;
+        editionSelect.value = String(state.activeIndex);
+        renderSwatchStrip();
+
+        const angleLabels = {
+          side: 'Hero Side Profile',
+          top: 'Top-Down Crown View',
+          back: 'Heel VSN Counter View',
+          outsole: 'Outsole Traction View',
+        };
+        heroAngleLabel.textContent = angleLabels[state.activeAngle] || 'Hero Side Profile';
+
+        heroStageContainer.dataset.fb = '';
+        heroStageContainer.style.opacity = '0.22';
+        heroStageContainer.style.transform = state.zoomEnabled ? 'scale(1.38)' : 'translateX(12px)';
+        requestAnimationFrame(() => {
+          heroStageContainer.innerHTML = renderSneakerAsset(ed, state.activeAngle, 'max-h-[310px] w-auto object-contain');
+          requestAnimationFrame(() => {
+            heroStageContainer.style.opacity = '1';
+            heroStageContainer.style.transform = state.zoomEnabled ? 'scale(1.45)' : 'translateX(0)';
+          });
+        });
+
+        [angleTopContainer, angleBackContainer, angleOutsoleContainer, angleSideContainer].forEach((c) => { c.dataset.fb = ''; });
+        angleTopContainer.innerHTML = renderSneakerAsset(ed, 'top');
+        angleBackContainer.innerHTML = renderSneakerAsset(ed, 'back');
+        angleOutsoleContainer.innerHTML = renderSneakerAsset(ed, 'outsole');
+        angleSideContainer.innerHTML = renderSneakerAsset(ed, 'side');
+
+        document.querySelectorAll('.angle-pill').forEach((pill) => {
+          const isActive = pill.getAttribute('data-angle') === state.activeAngle;
+          pill.className = `angle-pill text-xs py-2 px-2.5 rounded-lg border transition-colors ${isActive ? 'border-obsidian bg-plinth text-obsidian font-medium' : 'border-stoneBorder bg-alabaster text-taupe hover:text-obsidian'}`;
+        });
+
+        multiAngleGrid.querySelectorAll('.angle-satellite').forEach((sat) => {
+          sat.classList.toggle('hidden', !state.galleryMode);
+        });
+        galleryModeBtn.textContent = `Gallery Mode: ${state.galleryMode ? 'ON' : 'OFF'}`;
+
+        stageSwipeArea.classList.toggle('zoom-active', state.zoomEnabled);
+        detailZoomBtn.textContent = state.zoomEnabled ? 'Reset Zoom' : '360° / Detail Zoom';
+        detailZoomBtn.className = state.zoomEnabled
+          ? 'px-3 py-1 rounded-full border border-obsidian bg-obsidian text-alabaster text-[10px] uppercase tracking-[0.14em] transition-colors'
+          : 'px-3 py-1 rounded-full border border-stoneBorder bg-alabaster/90 hover:border-obsidian text-obsidian text-[10px] uppercase tracking-[0.14em] transition-colors';
+      }
+
+      function renderCollectionGrid() {
+        collectionGrid.innerHTML = EDITIONS.map((ed, idx) => `
+          <article class="group rounded-2xl border border-stoneBorder hover:border-obsidian bg-alabaster overflow-hidden flex flex-col transition-all duration-500 ease-luxury">
+            <div class="studio-stage-bg p-6 sm:p-8 h-56 flex items-center justify-center border-b border-stoneBorder relative">
+              <span class="absolute top-3.5 left-4 font-display text-[9px] uppercase tracking-[0.2em] text-taupe">${ed.archiveNo}</span>
+              <span class="absolute top-3.5 right-4 w-3.5 h-3.5 rounded-full border border-stoneBorder" style="background: linear-gradient(135deg, ${ed.palette.accent} 50%, ${ed.palette.upper} 50%);" title="${ed.colorway}"></span>
+              <div class="w-full h-full flex items-center justify-center overflow-hidden rounded-xl transition-transform duration-700 ease-luxury group-hover:scale-[1.05]">
+                ${renderSneakerAsset(ed, 'side')}
+              </div>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-display text-[10px] uppercase tracking-[0.16em] text-taupe">${ed.colorway}</span>
+                  <span class="font-display text-[10px] text-obsidian/70">${ed.sku}</span>
+                </div>
+                <h3 class="font-serif text-2xl font-medium tracking-tight text-obsidian">${ed.name}</h3>
+              </div>
+              <div class="flex items-center justify-between pt-3.5 border-t border-stoneBorder">
+                <span class="font-serif text-xl font-medium text-obsidian">${formatINR(ed.price)}</span>
+                <button type="button" data-inspect-index="${idx}" class="px-4 py-2 rounded-xl bg-obsidian text-alabaster font-display text-[10px] uppercase tracking-[0.16em] font-medium hover:bg-neutral-800 transition-colors">Inspect</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        collectionGrid.querySelectorAll('[data-inspect-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setActiveEdition(Number(btn.getAttribute('data-inspect-index')));
+            switchView('stage');
+          });
+        });
+      }
+
+      function setActiveEdition(index) {
+        const total = EDITIONS.length;
+        state.activeIndex = ((index % total) + total) % total;
+        renderPeekCarousel();
+        renderStageDetails();
+      }
+
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartDrawerBackdrop = document.getElementById('cartDrawerBackdrop');
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const cartCheckoutDetails = document.getElementById('cartCheckoutDetails');
+      const cartSubtotalEl = document.getElementById('cartSubtotal');
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const cartDrawerSubtitle = document.getElementById('cartDrawerSubtitle');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      function openCart() {
+        cartDrawer.classList.remove('translate-x-full');
+        cartDrawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      function closeCart() {
+        cartDrawer.classList.add('translate-x-full');
+        cartDrawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
+        if (state.checkoutStep === 'confirmed') {
+          state.checkoutStep = 'bag';
+          renderCart();
+        }
+      }
+
+      function renderCart() {
+        const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        cartCountBadge.textContent = String(totalCount);
+        cartSubtotalEl.textContent = formatINR(subtotal);
+
+        if (state.checkoutStep === 'confirmed') {
+          cartDrawerSubtitle.textContent = 'Dispatch Confirmed';
+          cartCheckoutDetails.classList.add('hidden');
+          checkoutBtn.textContent = 'Continue Exploring';
+          checkoutBtn.disabled = false;
+          cartItemsContainer.innerHTML = `
+            <div class="py-12 px-4 text-center space-y-4">
+              <div class="w-12 h-12 rounded-full border border-obsidian mx-auto flex items-center justify-center text-obsidian text-lg">&#10003;</div>
+              <div class="space-y-1">
+                <p class="font-display text-[10px] uppercase tracking-[0.22em] text-vsnRed">Order Confirmed</p>
+                <h3 class="font-serif text-3xl font-normal text-obsidian">Thank You</h3>
+              </div>
+              <p class="text-xs text-taupe leading-relaxed">Your numbered VSN archive allocation is queued for studio inspection &amp; insured dispatch.</p>
+              <div class="p-3.5 rounded-xl border border-stoneBorder bg-plinth/70 font-display text-[11px] uppercase tracking-[0.14em] text-obsidian">Archive Ref: ${state.lastOrderId}</div>
+            </div>
+          `;
+          return;
+        }
+
+        cartDrawerSubtitle.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} selected`;
+        checkoutBtn.disabled = state.cart.length === 0;
+        cartCheckoutDetails.classList.toggle('hidden', state.cart.length === 0 || state.checkoutStep !== 'details');
+        checkoutBtn.textContent = state.checkoutStep === 'details' ? 'Confirm Archive Order' : 'Proceed to Checkout';
+
+        if (state.cart.length === 0) {
+          cartItemsContainer.innerHTML = `<div class="py-16 text-center space-y-2"><p class="font-serif text-2xl text-obsidian">Your studio bag is empty</p><p class="text-xs text-taupe">Select an edition and UK size to begin.</p></div>`;
+          return;
+        }
+
+        cartItemsContainer.innerHTML = state.cart
+          .map((item, idx) => {
+            const ed = EDITIONS.find((e) => e.id === item.id) || EDITIONS[0];
+            return `
+              <div class="flex gap-4 p-3.5 rounded-xl border border-stoneBorder bg-alabaster">
+                <div class="w-20 h-16 rounded-lg studio-stage-bg flex items-center justify-center shrink-0 p-1 overflow-hidden">
+                  ${renderSneakerAsset(ed, 'side')}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-serif text-lg leading-tight font-medium text-obsidian truncate">${item.name}</h3>
+                    <button type="button" data-remove-idx="${idx}" class="font-display text-[10px] uppercase tracking-[0.12em] text-taupe hover:text-vsnRed transition-colors">Remove</button>
+                  </div>
+                  <p class="text-xs text-taupe mt-0.5">${item.size} &middot; ${formatINR(item.price)}</p>
+                  <div class="flex items-center justify-between mt-2.5">
+                    <div class="inline-flex items-center border border-stoneBorder rounded-lg">
+                      <button type="button" data-cart-dec="${idx}" class="w-7 h-7 text-xs hover:bg-plinth">&minus;</button>
+                      <span class="w-7 text-center font-display text-xs font-medium">${item.qty}</span>
+                      <button type="button" data-cart-inc="${idx}" class="w-7 h-7 text-xs hover:bg-plinth">+</button>
+                    </div>
+                    <span class="font-display text-xs font-semibold text-obsidian">${formatINR(item.price * item.qty)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        cartItemsContainer.querySelectorAll('[data-remove-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => { state.cart.splice(Number(btn.getAttribute('data-remove-idx')), 1); saveCart(); renderCart(); });
+        });
+        cartItemsContainer.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-cart-dec'));
+            if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+            else state.cart.splice(idx, 1);
+            saveCart(); renderCart();
+          });
+        });
+        cartItemsContainer.querySelectorAll('[data-cart-inc]').forEach((btn) => {
+          btn.addEventListener('click', () => { state.cart[Number(btn.getAttribute('data-cart-inc'))].qty += 1; saveCart(); renderCart(); });
+        });
+      }
+
+      function toggleModal(modalEl, backdropEl, open) {
+        if (open) {
+          backdropEl.classList.remove('opacity-0', 'pointer-events-none');
+          modalEl.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          backdropEl.classList.add('opacity-0', 'pointer-events-none');
+          modalEl.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      document.getElementById('brandLogoBtn').addEventListener('click', () => { setActiveEdition(0); switchView('stage'); });
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          if (target === 'collection') switchView('collection');
+          else if (target === 'about') toggleModal(document.getElementById('aboutModal'), document.getElementById('aboutBackdrop'), true);
+          else if (target === 'editions') { switchView('stage'); peekCarousel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else switchView('stage');
+        });
+      });
+
+      pillGalleryBtn.addEventListener('click', () => switchView('stage'));
+      pillCollectionBtn.addEventListener('click', () => switchView('collection'));
+      pillNewsletterBtn.addEventListener('click', () => toggleModal(document.getElementById('newsletterModal'), document.getElementById('newsletterBackdrop'), true));
+
+      document.getElementById('prevEditionBtn').addEventListener('click', () => setActiveEdition(state.activeIndex - 1));
+      document.getElementById('nextEditionBtn').addEventListener('click', () => setActiveEdition(state.activeIndex + 1));
+      editionSelect.addEventListener('change', (e) => setActiveEdition(Number(e.target.value)));
+
+      detailZoomBtn.addEventListener('click', (e) => { e.stopPropagation(); state.zoomEnabled = !state.zoomEnabled; renderStageDetails(); });
+      stageSwipeArea.addEventListener('pointermove', (e) => {
+        if (!state.zoomEnabled) return;
+        const rect = heroStageContainer.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        heroStageContainer.style.transformOrigin = `${Math.max(10, Math.min(90, x))}% ${Math.max(10, Math.min(90, y))}%`;
+      });
+
+      let dragStartX = 0, dragCurrentX = 0, isDragging = false, swipeCommitted = false, wheelCooldown = false;
+      function attachInstantSwipe(targetEl) {
+        if (!targetEl) return;
+        targetEl.addEventListener('pointerdown', (e) => {
+          if (state.zoomEnabled && targetEl === stageSwipeArea) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          isDragging = true; swipeCommitted = false; dragStartX = e.clientX; dragCurrentX = e.clientX;
+          if (targetEl.setPointerCapture) { try { targetEl.setPointerCapture(e.pointerId); } catch (_) {} }
+        });
+        targetEl.addEventListener('pointermove', (e) => {
+          if (!isDragging || swipeCommitted) return;
+          dragCurrentX = e.clientX;
+          const deltaX = dragCurrentX - dragStartX;
+          if (Math.abs(deltaX) >= 75) { swipeCommitted = true; setActiveEdition(state.activeIndex + (deltaX < 0 ? 1 : -1)); }
+        });
+        const finishSwipe = (e) => {
+          if (!isDragging) return;
+          const deltaX = (e && typeof e.clientX === 'number' ? e.clientX : dragCurrentX) - dragStartX;
+          isDragging = false;
+          if (!swipeCommitted && Math.abs(deltaX) >= 28) { swipeCommitted = true; setActiveEdition(state.activeIndex + (deltaX < 0 ? 1 : -1)); }
+        };
+        targetEl.addEventListener('pointerup', finishSwipe);
+        targetEl.addEventListener('pointercancel', finishSwipe);
+        targetEl.addEventListener('wheel', (e) => {
+          const absX = Math.abs(e.deltaX), absY = Math.abs(e.deltaY);
+          if (absX > 18 && absX > absY) {
+            e.preventDefault();
+            if (wheelCooldown) return;
+            wheelCooldown = true;
+            setActiveEdition(state.activeIndex + (e.deltaX > 0 ? 1 : -1));
+            setTimeout(() => { wheelCooldown = false; }, 220);
+          }
+        }, { passive: false });
+      }
+      attachInstantSwipe(peekCarousel);
+      attachInstantSwipe(stageSwipeArea);
+
+      peekCarousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') setActiveEdition(state.activeIndex + 1);
+        if (e.key === 'ArrowLeft') setActiveEdition(state.activeIndex - 1);
+      });
+
+      galleryModeBtn.addEventListener('click', () => { state.galleryMode = !state.galleryMode; renderStageDetails(); });
+      document.querySelectorAll('.angle-pill').forEach((pill) => {
+        pill.addEventListener('click', () => { state.activeAngle = pill.getAttribute('data-angle'); renderStageDetails(); });
+      });
+      document.querySelectorAll('.angle-satellite').forEach((sat) => {
+        sat.addEventListener('click', () => {
+          state.activeAngle = sat.getAttribute('data-focus-angle');
+          renderStageDetails();
+          heroStageContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      sizeGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-size]');
+        if (!btn) return;
+        state.selectedSize = btn.getAttribute('data-size');
+        initSizeGrid();
+      });
+
+      document.getElementById('qtyMinusBtn').addEventListener('click', () => { if (state.quantity > 1) { state.quantity -= 1; qtyValue.textContent = String(state.quantity); } });
+      document.getElementById('qtyPlusBtn').addEventListener('click', () => { if (state.quantity < 10) { state.quantity += 1; qtyValue.textContent = String(state.quantity); } });
+
+      addToCartBtn.addEventListener('click', () => {
+        const ed = EDITIONS[state.activeIndex];
+        const existing = state.cart.find((item) => item.id === ed.id && item.size === state.selectedSize);
+        if (existing) existing.qty += state.quantity;
+        else state.cart.push({ id: ed.id, name: ed.name, price: ed.price, size: state.selectedSize, qty: state.quantity });
+        state.checkoutStep = 'bag';
+        saveCart(); renderCart(); openCart();
+        showToast(`${ed.name} (${state.selectedSize}) added to bag`);
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartDrawerBackdrop.addEventListener('click', closeCart);
+
+      checkoutBtn.addEventListener('click', () => {
+        if (state.checkoutStep === 'confirmed') { closeCart(); return; }
+        if (state.checkoutStep === 'bag') { state.checkoutStep = 'details'; renderCart(); return; }
+        state.lastOrderId = `VSN-${Math.floor(100000 + Math.random() * 900000)}`;
+        state.cart = [];
+        state.checkoutStep = 'confirmed';
+        saveCart(); renderCart();
+        document.getElementById('shippingAddressInput').value = '';
+        document.getElementById('deliveryNoteInput').value = '';
+        showToast('Order confirmed — studio dispatch queued');
+      });
+
+      document.getElementById('closeNewsletterBtn').addEventListener('click', () => toggleModal(document.getElementById('newsletterModal'), document.getElementById('newsletterBackdrop'), false));
+      document.getElementById('newsletterBackdrop').addEventListener('click', () => toggleModal(document.getElementById('newsletterModal'), document.getElementById('newsletterBackdrop'), false));
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        const statusEl = document.getElementById('newsletterStatus');
+        statusEl.textContent = `Subscribed ${email} to VSN studio dispatches.`;
+        statusEl.classList.remove('hidden');
+        document.getElementById('newsletterEmail').value = '';
+        showToast('Joined VSN Newsletter');
+      });
+
+      document.getElementById('closeAboutBtn').addEventListener('click', () => toggleModal(document.getElementById('aboutModal'), document.getElementById('aboutBackdrop'), false));
+      document.getElementById('aboutBackdrop').addEventListener('click', () => toggleModal(document.getElementById('aboutModal'), document.getElementById('aboutBackdrop'), false));
+
+      initEditionSelect();
+      initSizeGrid();
+      renderPeekCarousel();
+      renderStageDetails();
+      renderCollectionGrid();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
