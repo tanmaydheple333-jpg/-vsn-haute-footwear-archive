@@ -111,6 +111,11 @@
       box-shadow: 0 0 0 2px #FBF9F6, 0 0 0 3px #11100F;
     }
 
+    .vsn-photo-blend {
+      mix-blend-mode: multiply;
+      filter: contrast(1.03) saturate(1.02);
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -209,7 +214,7 @@
           </div>
         </div>
 
-        <div id="peekCarousel" class="relative overflow-hidden rounded-2xl border border-stoneBorder studio-stage-bg py-6 sm:py-8 px-2 cursor-grab active:cursor-grabbing" tabindex="0" role="region" aria-label="Sneaker Editions Peek Carousel">
+        <div id="peekCarousel" class="relative overflow-hidden rounded-2xl border border-stoneBorder studio-stage-bg py-5 sm:py-7 px-2 cursor-grab active:cursor-grabbing" tabindex="0" role="region" aria-label="Sneaker Editions Peek Carousel">
           <div id="peekTrack" class="flex items-center justify-center gap-3 sm:gap-5 transition-transform duration-700 ease-luxury"></div>
         </div>
       </div>
@@ -273,23 +278,23 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div id="multiAngleGrid" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4 items-center">
-            <button type="button" data-focus-angle="top" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Top-Down View">
-              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+            <button type="button" data-focus-angle="top" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-2.5 transition-colors text-left overflow-hidden" title="Focus Top-Down View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5 px-1">
                 <span>01 / Top-Down</span>
                 <span class="group-hover:text-obsidian transition-colors">Inspect</span>
               </div>
-              <div id="angleTopContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div id="angleTopContainer" class="w-full h-36 sm:h-40 flex items-center justify-center overflow-hidden rounded-xl"></div>
             </button>
 
-            <button type="button" data-focus-angle="back" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Heel VSN Counter View">
-              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+            <button type="button" data-focus-angle="back" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-2.5 transition-colors text-left overflow-hidden" title="Focus Heel VSN Counter View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5 px-1">
                 <span>02 / Heel VSN</span>
                 <span class="group-hover:text-obsidian transition-colors">Inspect</span>
               </div>
-              <div id="angleBackContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div id="angleBackContainer" class="w-full h-36 sm:h-40 flex items-center justify-center overflow-hidden rounded-xl"></div>
             </button>
 
-            <div id="stage-swipe-area" class="sm:col-span-12 relative rounded-2xl border border-stoneBorder studio-stage-bg px-4 sm:px-8 py-8 sm:py-11 overflow-hidden cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-y;">
+            <div id="stage-swipe-area" class="sm:col-span-12 relative rounded-2xl border border-stoneBorder studio-stage-bg p-4 sm:p-6 overflow-hidden cursor-grab active:cursor-grabbing select-none" style="touch-action: pan-y;">
               <div class="flex items-center justify-between gap-2 font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-3 relative z-10">
                 <div class="flex items-center gap-2">
                   <span id="heroAngleLabel">Hero Side Profile</span>
@@ -300,27 +305,27 @@
                   360&deg; / Detail Zoom
                 </button>
               </div>
-              <div id="heroStageContainer" class="relative w-full min-h-[250px] sm:min-h-[340px] flex items-center justify-center overflow-hidden rounded-xl"></div>
-              <div class="floor-shadow w-3/4 h-6 mx-auto -mt-3 rounded-full pointer-events-none"></div>
-              <p class="mt-3 text-center font-display text-[9px] uppercase tracking-[0.22em] text-taupe/80">
+              <div id="heroStageContainer" class="relative w-full h-[270px] sm:h-[380px] flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div class="floor-shadow w-3/4 h-6 mx-auto -mt-2 rounded-full pointer-events-none"></div>
+              <p class="mt-2.5 text-center font-display text-[9px] uppercase tracking-[0.22em] text-taupe/80">
                 Swipe or drag horizontally to cycle archive editions
               </p>
             </div>
 
-            <button type="button" data-focus-angle="outsole" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Outsole View">
-              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+            <button type="button" data-focus-angle="outsole" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-2.5 transition-colors text-left overflow-hidden" title="Focus Outsole View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5 px-1">
                 <span>03 / Outsole</span>
                 <span class="group-hover:text-obsidian transition-colors">Inspect</span>
               </div>
-              <div id="angleOutsoleContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div id="angleOutsoleContainer" class="w-full h-36 sm:h-40 flex items-center justify-center overflow-hidden rounded-xl"></div>
             </button>
 
-            <button type="button" data-focus-angle="side" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-3.5 transition-colors text-left" title="Focus Side Profile View">
-              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1">
+            <button type="button" data-focus-angle="side" class="angle-satellite sm:col-span-6 group rounded-2xl border border-stoneBorder hover:border-obsidian studio-stage-bg p-2.5 transition-colors text-left overflow-hidden" title="Focus Side Profile View">
+              <div class="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5 px-1">
                 <span>04 / Side Profile</span>
                 <span class="group-hover:text-obsidian transition-colors">Inspect</span>
               </div>
-              <div id="angleSideContainer" class="w-full h-28 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl"></div>
+              <div id="angleSideContainer" class="w-full h-36 sm:h-40 flex items-center justify-center overflow-hidden rounded-xl"></div>
             </button>
           </div>
         </div>
@@ -606,7 +611,6 @@
         return '\u20B9' + Number(amount).toLocaleString('en-IN');
       }
 
-      // Root-level images matching uploaded GitHub files
       function getLocalSneakerPath(editionId, angle = 'side') {
         return `${editionId}-${angle}.jpg`;
       }
@@ -655,7 +659,7 @@
         `;
       }
 
-      function renderSneakerAsset(edition, angle = 'side', imgClass = 'w-full h-full object-contain') {
+      function renderSneakerAsset(edition, angle = 'side', imgClass = 'w-full h-full object-cover vsn-photo-blend') {
         const src = getLocalSneakerPath(edition.id, angle);
         const fallback = encodeURIComponent(renderSneakerSVG(edition, angle));
         return `
@@ -663,7 +667,7 @@
             src="${src}"
             alt="${edition.name} — ${angle} view"
             loading="lazy"
-            class="${imgClass} rounded-lg"
+            class="${imgClass}"
             onerror="const p=this.parentElement; if(p && !p.dataset.fb){ p.dataset.fb='1'; p.innerHTML=decodeURIComponent('${fallback}'); }"
           />
         `;
@@ -788,13 +792,13 @@
             const globalIndex = EDITIONS.findIndex((item) => item.id === ed.id);
             const isFocus = role === 'focus';
             return `
-              <button type="button" data-carousel-index="${globalIndex}" class="peek-card shrink-0 rounded-2xl border ${isFocus ? 'w-[76%] sm:w-[54%] md:w-[46%] border-obsidian/80 bg-alabaster opacity-100 scale-100 shadow-[0_14px_40px_rgba(17,16,15,0.06)]' : 'w-[34%] sm:w-[26%] md:w-[24%] border-stoneBorder bg-plinth/70 opacity-60 hover:opacity-95 scale-[0.94]'} p-3.5 sm:p-5 flex flex-col items-center justify-between text-left">
-                <div class="w-full flex items-center justify-between font-display text-[10px] uppercase tracking-[0.14em] text-taupe mb-1">
+              <button type="button" data-carousel-index="${globalIndex}" class="peek-card shrink-0 rounded-2xl border ${isFocus ? 'w-[78%] sm:w-[56%] md:w-[48%] border-obsidian/80 bg-alabaster opacity-100 scale-100 shadow-[0_14px_40px_rgba(17,16,15,0.06)]' : 'w-[34%] sm:w-[26%] md:w-[24%] border-stoneBorder bg-plinth/70 opacity-60 hover:opacity-95 scale-[0.94]'} p-3 sm:p-4 flex flex-col items-center justify-between text-left overflow-hidden">
+                <div class="w-full flex items-center justify-between font-display text-[10px] uppercase tracking-[0.14em] text-taupe mb-2">
                   <span class="truncate">${ed.name}</span>
                   <span class="hidden sm:inline text-obsidian">${formatINR(ed.price)}</span>
                 </div>
-                <div class="w-full h-24 sm:h-32 flex items-center justify-center overflow-hidden rounded-xl">
-                  ${renderSneakerAsset(ed, 'side')}
+                <div class="w-full h-36 sm:h-48 flex items-center justify-center overflow-hidden rounded-xl studio-stage-bg">
+                  ${renderSneakerAsset(ed, 'side', 'w-full h-full object-cover vsn-photo-blend')}
                 </div>
               </button>
             `;
@@ -831,7 +835,7 @@
         heroStageContainer.style.opacity = '0.22';
         heroStageContainer.style.transform = state.zoomEnabled ? 'scale(1.38)' : 'translateX(12px)';
         requestAnimationFrame(() => {
-          heroStageContainer.innerHTML = renderSneakerAsset(ed, state.activeAngle, 'max-h-[310px] w-auto object-contain');
+          heroStageContainer.innerHTML = renderSneakerAsset(ed, state.activeAngle, 'w-full h-full object-cover vsn-photo-blend');
           requestAnimationFrame(() => {
             heroStageContainer.style.opacity = '1';
             heroStageContainer.style.transform = state.zoomEnabled ? 'scale(1.45)' : 'translateX(0)';
@@ -839,10 +843,10 @@
         });
 
         [angleTopContainer, angleBackContainer, angleOutsoleContainer, angleSideContainer].forEach((c) => { c.dataset.fb = ''; });
-        angleTopContainer.innerHTML = renderSneakerAsset(ed, 'top');
-        angleBackContainer.innerHTML = renderSneakerAsset(ed, 'back');
-        angleOutsoleContainer.innerHTML = renderSneakerAsset(ed, 'outsole');
-        angleSideContainer.innerHTML = renderSneakerAsset(ed, 'side');
+        angleTopContainer.innerHTML = renderSneakerAsset(ed, 'top', 'w-full h-full object-cover vsn-photo-blend');
+        angleBackContainer.innerHTML = renderSneakerAsset(ed, 'back', 'w-full h-full object-cover vsn-photo-blend');
+        angleOutsoleContainer.innerHTML = renderSneakerAsset(ed, 'outsole', 'w-full h-full object-cover vsn-photo-blend');
+        angleSideContainer.innerHTML = renderSneakerAsset(ed, 'side', 'w-full h-full object-cover vsn-photo-blend');
 
         document.querySelectorAll('.angle-pill').forEach((pill) => {
           const isActive = pill.getAttribute('data-angle') === state.activeAngle;
@@ -864,11 +868,11 @@
       function renderCollectionGrid() {
         collectionGrid.innerHTML = EDITIONS.map((ed, idx) => `
           <article class="group rounded-2xl border border-stoneBorder hover:border-obsidian bg-alabaster overflow-hidden flex flex-col transition-all duration-500 ease-luxury">
-            <div class="studio-stage-bg p-6 sm:p-8 h-56 flex items-center justify-center border-b border-stoneBorder relative">
-              <span class="absolute top-3.5 left-4 font-display text-[9px] uppercase tracking-[0.2em] text-taupe">${ed.archiveNo}</span>
-              <span class="absolute top-3.5 right-4 w-3.5 h-3.5 rounded-full border border-stoneBorder" style="background: linear-gradient(135deg, ${ed.palette.accent} 50%, ${ed.palette.upper} 50%);" title="${ed.colorway}"></span>
-              <div class="w-full h-full flex items-center justify-center overflow-hidden rounded-xl transition-transform duration-700 ease-luxury group-hover:scale-[1.05]">
-                ${renderSneakerAsset(ed, 'side')}
+            <div class="studio-stage-bg h-60 flex items-center justify-center border-b border-stoneBorder relative overflow-hidden">
+              <span class="absolute top-3.5 left-4 z-10 font-display text-[9px] uppercase tracking-[0.2em] text-taupe bg-alabaster/85 px-2 py-0.5 rounded-full">${ed.archiveNo}</span>
+              <span class="absolute top-3.5 right-4 z-10 w-3.5 h-3.5 rounded-full border border-stoneBorder" style="background: linear-gradient(135deg, ${ed.palette.accent} 50%, ${ed.palette.upper} 50%);" title="${ed.colorway}"></span>
+              <div class="w-full h-full flex items-center justify-center overflow-hidden transition-transform duration-700 ease-luxury group-hover:scale-[1.05]">
+                ${renderSneakerAsset(ed, 'side', 'w-full h-full object-cover vsn-photo-blend')}
               </div>
             </div>
             <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
@@ -966,8 +970,8 @@
             const ed = EDITIONS.find((e) => e.id === item.id) || EDITIONS[0];
             return `
               <div class="flex gap-4 p-3.5 rounded-xl border border-stoneBorder bg-alabaster">
-                <div class="w-20 h-16 rounded-lg studio-stage-bg flex items-center justify-center shrink-0 p-1 overflow-hidden">
-                  ${renderSneakerAsset(ed, 'side')}
+                <div class="w-20 h-16 rounded-lg studio-stage-bg flex items-center justify-center shrink-0 overflow-hidden">
+                  ${renderSneakerAsset(ed, 'side', 'w-full h-full object-cover vsn-photo-blend')}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-start justify-between gap-2">
